@@ -1,0 +1,20 @@
+{
+  "name": "NMEA2000-rp2040",
+  "keywords": "nmea 2000, nmea, 2000, rspberrypi pico, 2040",
+  "description": "Raspberry Pi Pico Can driver",
+  "repository":
+  {
+    "type": "git",
+    "url": "https://github.com/mlaiacker/NMEA2000_rp2040.git"
+  },
+  "authors":
+  {
+    "name": "Maximilian Laiacker",
+    "url": "",
+    "maintainer": true
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*"
+}
