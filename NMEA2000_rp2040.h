@@ -9,7 +9,6 @@
 #define NMEA2000_RP2040_H_
 
 
-
 // CAN_BUS_shield libraries will be originally found on https://github.com/Seeed-Studio/CAN_BUS_Shield
 // That does not work completely with N2k or with Maple mini. So there is developed
 // branch found on https://github.com/ttlappalainen/CAN_BUS_Shield
@@ -20,15 +19,18 @@ extern "C" {
 #include "N2kMsg.h"
 
 // Define size of
-#ifndef MCP_CAN_RX_BUFFER_SIZE
-#define MCP_CAN_RX_BUFFER_SIZE 50
+#ifndef CAN_RX_BUFFER_SIZE
+#define CAN_RX_BUFFER_SIZE 50
 #endif
 
 class tNMEA2000_rp2040 : public tNMEA2000
 {
 private:
-	struct can2040 cbus;
   bool IsOpen;
+  int _pio_num = 0;
+  int _pin_rx=4;
+  int _pin_tx=5;
+
 
 protected:
   struct tCANFrame {
@@ -105,26 +107,22 @@ protected:
   virtual void TestISR();
 #endif
 
-  can2040_cb(struct can2040 *cd, uint32_t notify, struct can2040_msg *msg);
   protected:
   volatile tFrameBuffer *pRxBuffer;
-  volatile tFrameBuffer *pTxBuffer;
-  volatile tFrameBuffer *pTxBufferFastPacket;
 
 protected:
     bool CANSendFrame(unsigned long id, unsigned char len, const unsigned char *buf, bool wait_sent=true);
     bool CANOpen();
     bool CANGetFrame(unsigned long &id, unsigned char &len, unsigned char *buf);
-    bool UseInterrupt() { return N2k_CAN_int_pin!=0xff; }
+    bool UseInterrupt() { return true; }
     virtual void InitCANFrameBuffers();
 
 public:
-    tNMEA2000_rp2040(uint32_t gpio_rx, uint32_t gpio_tx, uint32_t pio_num=1);
+	struct can2040 cbus;
+    tNMEA2000_rp2040(uint32_t gpio_rx, uint32_t gpio_tx, uint32_t pio_num);
 
-    void InterruptHandler();
+    void Addcan2040msg(struct can2040_msg *msg);
 };
-
-#endif
 
 
 #endif /* NMEA2000_RP2040_H_ */
