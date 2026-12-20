@@ -6,6 +6,7 @@
  */
 
 #include "NMEA2000_rp2040.h"
+#include "RP2040.h"
 
 tNMEA2000_rp2040 *nmea_rp2040[]={0,0}; // ne have two PIO
 
